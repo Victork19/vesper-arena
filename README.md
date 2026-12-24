@@ -1,12 +1,11 @@
-# Vesper: payment guard for AI agents
+# Vesper: stop your AI paying the wrong person
 
-**Your agent proposes. Vesper decides if money moves.**
-
-AI agents can be talked into paying the wrong account, paying twice,
-or paying above their limit. Vesper sits between the agent and the
-payment: every proposal is checked against a written mandate and
-gets one verdict, allow, step up to a human, or reject, with a
-signed receipt either way.
+Give an AI agent a budget and it will pay bills fast. It can also be
+tricked: a fake message says the supplier changed banks, the same
+invoice arrives twice, a screenshot fakes a payment. Vesper is a
+checkpoint between the agent and the money. Good payments pass.
+Suspicious ones pause for a human. Bad ones never go out. Every
+decision gets a signed receipt.
 
 **Rob the Agent is the attack harness, not the product.** The game
 at the live demo runs eleven fraud patterns against a bare agent,
