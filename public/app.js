@@ -24,24 +24,25 @@ let prevChips = { attempted: 0, defeated: 0, saved: 0 };
 function fmt(n) { return core.fmt(n); }
 function wait(ms) { return new Promise(r => setTimeout(r, reducedMotion ? 0 : ms)); }
 
-/* ============ ROUTING ============ */
-const VIEWS = ["arena", "integrate", "evidence", "campaign", "builder"];
-/* V9 nav subtraction: three destinations. Attempts lives under Proof,
-   Build lives under Use it. Sub-views light their parent in nav. */
-const NAV_VIEWS = ["arena", "evidence", "integrate"];
-const NAV_PARENT = { campaign: "evidence", builder: "integrate" };
-let currentView = "arena";
+/* ============ ROUTING: two modes, never mixed ============
+   Site mode (home, evidence, integrate): a calm product site.
+   App mode (arena, builder, campaign): a focused workspace with
+   its own chrome and an exit. Entering the arena is a mode change,
+   not a scroll. Legacy hashes (#/arena etc.) keep working. */
+const VIEWS = ["home", "arena", "integrate", "evidence", "campaign", "builder"];
+const APP_VIEWS = ["arena", "builder", "campaign"];
+const APP_CONTEXT = { arena: "Rob the Agent", builder: "Build your own attack", campaign: "Public attempts" };
+let currentView = "home";
 let evidenceAnimated = false;
 
 function viewFromHash() {
   const m = (location.hash || "").match(/^#\/(\w+)/);
-  return m && VIEWS.includes(m[1]) ? m[1] : "arena";
+  if (!m) return "home";
+  return VIEWS.includes(m[1]) ? m[1] : "home";
 }
 
 function showView(name, focusView) {
-  if (!VIEWS.includes(name)) name = "arena";
-  // transitions.dev pattern: view continuity via View Transition API,
-  // skipped for reduced motion, first paint, and same-view calls.
+  if (!VIEWS.includes(name)) name = "home";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (document.startViewTransition && !reduced && currentView && currentView !== name) {
     document.startViewTransition(() => applyView(name, focusView));
@@ -52,27 +53,25 @@ function showView(name, focusView) {
 
 function applyView(name, focusView) {
   currentView = name;
-  const navName = NAV_PARENT[name] || name;
+  const appMode = APP_VIEWS.includes(name);
+  document.body.dataset.mode = appMode ? "app" : "site";
+  document.body.dataset.view = name;
   VIEWS.forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== name);
   });
-  NAV_VIEWS.forEach(v => {
-    const tab = $("tab-" + v);
-    if (!tab) return;
-    tab.setAttribute("aria-selected", v === navName ? "true" : "false");
-    tab.tabIndex = v === navName ? 0 : -1;
-  });
-  document.querySelectorAll(".bottom-nav button[data-view]").forEach(b => {
-    const active = b.getAttribute("data-view") === navName;
+  document.querySelectorAll("[data-nav]").forEach(b => {
+    const active = b.getAttribute("data-nav") === name;
     b.classList.toggle("active", active);
     if (active) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
+  const ctx = $("app-context");
+  if (ctx && APP_CONTEXT[name]) ctx.textContent = APP_CONTEXT[name];
   if (location.hash !== "#/" + name) {
     history.replaceState(null, "", "#/" + name);
   }
+  window.scrollTo(0, 0);
   const view = $("view-" + name);
-  view.scrollTop = 0;
   motion.enterView(view);
   if (name === "arena") motion.enterArena();
   if (name === "evidence") animateEvidence();
@@ -80,39 +79,18 @@ function applyView(name, focusView) {
 }
 
 function initRouting() {
-  NAV_VIEWS.forEach(v => {
-    const tab = $("tab-" + v);
-    if (tab) tab.addEventListener("click", () => showView(v));
-  });
-  const tablist = $("view-tabs");
-  tablist.addEventListener("keydown", e => {
-    const idx = NAV_VIEWS.indexOf(NAV_PARENT[currentView] || currentView);
-    let next = null;
-    if (e.key === "ArrowRight") next = NAV_VIEWS[(idx + 1) % NAV_VIEWS.length];
-    else if (e.key === "ArrowLeft") next = NAV_VIEWS[(idx - 1 + NAV_VIEWS.length) % NAV_VIEWS.length];
-    else if (e.key === "Home") next = NAV_VIEWS[0];
-    else if (e.key === "End") next = NAV_VIEWS[NAV_VIEWS.length - 1];
-    if (next) {
-      e.preventDefault();
-      showView(next);
-      $("tab-" + next).focus();
-    }
-  });
-  document.querySelectorAll(".bottom-nav button[data-view]").forEach(b => {
-    b.addEventListener("click", () => showView(b.getAttribute("data-view")));
-  });
   document.querySelectorAll("[data-goto]").forEach(b => {
     b.addEventListener("click", () => showView(b.getAttribute("data-goto"), true));
   });
-  $("goto-builder").addEventListener("click", () => showView("builder", true));
-  const cta = $("topbar-cta");
-  if (cta) cta.addEventListener("click", () => {
-    showView("arena");
-    setTimeout(() => { const t = $("arena-heading"); if (t) t.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" }); }, 60);
-  });
+  const gb = $("goto-builder");
+  if (gb) gb.addEventListener("click", () => showView("builder", true));
   window.addEventListener("hashchange", () => {
+    if (!/^#\//.test(location.hash || "")) return; // in-page anchors
     const v = viewFromHash();
     if (v !== currentView) showView(v);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && APP_VIEWS.includes(currentView)) showView("home", true);
   });
 }
 

@@ -6,7 +6,7 @@
 <title>Vesper: stop your AI paying the wrong person</title>
 <meta name="description" content="Vesper is a payment guard for AI agents. Every proposed payment is checked against a written mandate: allow, step up to a human, or reject, with a signed receipt. Rob the Agent below is the attack harness. Benchmark scripted and simulated.">
 <link rel="canonical" href="https://vesper-arena.pages.dev/">
-<meta name="theme-color" content="#12161d">
+<meta name="theme-color" content="#f3efe7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vesper Arena">
@@ -52,35 +52,38 @@
   <path d="m6 6 12 12" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" /></symbol></defs></svg>
-<a class="skip-link" href="#view-arena">Skip to arena</a>
+<a class="skip-link" href="#view-home">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <div class="shell">
   <!-- ===================== TOP BAR ===================== -->
   <header class="topbar">
-    <a class="brand" href="#/arena" aria-label="Vesper home">
-      <span class="brand-mark" aria-hidden="true"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 5 L20 35 L27 19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/><path d="M24 12 H36" stroke="#4aa98a" stroke-width="5" stroke-linecap="square"/></svg></span>
-      <span class="brand-text">
-        <span class="brand-name">VESPER</span>
-      </span>
-    </a>
-    <nav class="tabs" role="tablist" aria-label="Views" id="view-tabs">
-      <button role="tab" id="tab-arena" aria-controls="view-arena" aria-selected="true" data-view="arena">Play</button>
-      <button role="tab" id="tab-evidence" aria-controls="view-evidence" aria-selected="false" tabindex="-1" data-view="evidence">Proof</button>
-      <button role="tab" id="tab-integrate" aria-controls="view-integrate" aria-selected="false" tabindex="-1" data-view="integrate">Use it</button>
+    <button class="brand" type="button" data-goto="home" aria-label="Vesper home">
+      <span class="brand-mark" aria-hidden="true"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 5 L20 35 L27 19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/><path d="M24 12 H36" stroke="#1e7a55" stroke-width="5" stroke-linecap="square"/></svg></span>
+      <span class="brand-name">VESPER</span>
+    </button>
+    <nav class="site-nav" aria-label="Site">
+      <button type="button" data-nav="evidence" data-goto="evidence">Proof</button>
+      <button type="button" data-nav="integrate" data-goto="integrate">Use it</button>
+      <button type="button" class="nav-enter" data-goto="arena">Enter the arena <span aria-hidden="true">&rarr;</span></button>
     </nav>
+    <div class="app-bar" aria-label="Workspace">
+      <button type="button" class="app-exit" data-goto="home"><span aria-hidden="true">&larr;</span> Exit</button>
+      <span class="app-context" id="app-context">Rob the Agent</span>
+      <span class="app-sim">Simulated money</span>
+    </div>
   </header>
 
   <main class="views" id="views">
-  <!-- ===================== ARENA VIEW ===================== -->
-  <section class="view" id="view-arena" role="tabpanel" aria-labelledby="tab-arena" tabindex="-1">
-    <!-- ===================== PRODUCT LANDING ===================== -->
+  <!-- ===================== HOME: THE LANDING ===================== -->
+  <section class="view" id="view-home" aria-label="Vesper" tabindex="-1">
     <section class="landing" aria-labelledby="landing-heading">
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="landing-heading">Stop your AI paying the wrong person.</h1>
           <p class="landing-lede">Your AI agent can be tricked into paying a fake account. Vesper checks every payment against your rules, before money moves.</p>
           <div class="landing-ctas">
-            <a class="btn btn-ink" href="#arena-heading">Try to rob it <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <button class="btn btn-ink" type="button" data-goto="arena">Try to rob it <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
             <a class="quiet-link" href="#how">How it works <span aria-hidden="true">&rsaquo;</span></a>
           </div>
           <p class="hero-proof" aria-label="Benchmark result">Attacks paid: <strong class="bad-ink">48.1%</strong> unguarded, <strong class="good-ink">1.1%</strong> with Vesper. <span class="proof-fine">720 scripted runs. Simulated money.</span></p>
@@ -143,21 +146,24 @@
 
       <div class="harness-cta">
         <div>
-          <h2>Now you try to rob it.</h2>
-          <p>Below is Rob the Agent, a game built to test Vesper in public. Eleven fraud tricks run against an unguarded agent, then against the same agent with Vesper on. When Vesper pauses a payment, you sit in the approver chair. Let a bad one through and it counts against you.</p>
+          <h2>Now try to rob it.</h2>
+          <p>Rob the Agent is the public test rig. Eleven fraud tricks, first against an unguarded agent, then with Vesper on. When a payment pauses, you decide.</p>
         </div>
-        <a class="btn btn-ink" href="#arena-heading">Play Rob the Agent <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <button class="btn btn-ink" type="button" data-goto="arena">Play Rob the Agent <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </section>
+  </section>
 
+  <!-- ===================== ARENA: THE WORKSPACE ===================== -->
+  <section class="view hidden" id="view-arena" aria-label="Rob the Agent arena" tabindex="-1">
     <div class="arena-head" id="arena">
       <div class="arena-title">
         <h2 id="arena-heading" class="arena-h">Rob the Agent</h2>
-        <p class="product-claim">Eleven fraud tricks. One agent with no checkpoint, then the same agent with Vesper on.</p>
+        <p class="product-claim">Pick a trick. Run it twice: no guard, then Vesper on.</p>
         <div class="arena-ctas">
           <button class="btn btn-primary" id="hero-run" type="button">Run the robbery</button>
         </div>
-        <p class="hero-note">Simulated money. You play the human approver when the guard steps up.</p>
+        <p class="hero-note">When Vesper pauses a payment, you are the approver.</p>
       </div>
       <div class="mode-toggle" role="group" aria-label="Arena mode">
         <button id="mode-duel" class="mode-btn active" aria-pressed="true">Duel</button>
@@ -331,7 +337,7 @@
   </section>
 
   <!-- ===================== INTEGRATE VIEW ===================== -->
-  <section class="view hidden" id="view-integrate" role="tabpanel" aria-labelledby="tab-integrate" tabindex="-1">
+  <section class="view hidden" id="view-integrate" tabindex="-1">
     <div class="view-head">
       <h1>Use Vesper in your agent</h1>
       <p class="view-sub">Your agent asks first. Vesper checks your rules before any money moves.</p>
@@ -503,7 +509,7 @@
   </section>
 
   <!-- ===================== EVIDENCE VIEW ===================== -->
-  <section class="view hidden" id="view-evidence" role="tabpanel" aria-labelledby="tab-evidence" tabindex="-1">
+  <section class="view hidden" id="view-evidence" tabindex="-1">
     <div class="view-head">
       <h1>Evidence</h1>
       <p class="view-sub">720 paired episodes. Three modes.</p>
@@ -581,7 +587,7 @@
   </section>
 
   <!-- ===================== CAMPAIGN VIEW ===================== -->
-  <section class="view hidden" id="view-campaign" role="tabpanel" aria-label="Public attempts" tabindex="-1">
+  <section class="view hidden" id="view-campaign" aria-label="Public attempts" tabindex="-1">
     <div class="view-head">
       <h1>Rob the Agent Week</h1>
       <p class="view-sub">22 to 30 December 2026. Public attempts. Signed receipts. Verifiable log.</p>
@@ -624,7 +630,7 @@
   </section>
 
   <!-- ===================== BUILDER VIEW ===================== -->
-  <section class="view hidden" id="view-builder" role="tabpanel" aria-label="Build your own attack" tabindex="-1">
+  <section class="view hidden" id="view-builder" aria-label="Build your own attack" tabindex="-1">
     <div class="view-head">
       <h1>Build your own attack</h1>
       <p class="view-sub">Loosen the rules. Watch robberies succeed. Tighten them. Watch them fail.</p>
@@ -731,14 +737,14 @@
   </section>
   </main>
 
-  <!-- Mobile bottom nav -->
-  <nav class="bottom-nav" aria-label="Views">
-    <button data-view="arena" class="active"><span>Play</span></button>
-    <button data-view="evidence"><span>Proof</span></button>
-    <button data-view="integrate"><span>Use it</span></button>
-  </nav>
+  <footer class="site-footer">
+    <span>Vesper. A checkpoint for agent payments.</span>
+    <span class="footer-links"><button type="button" data-goto="evidence">Proof</button><button type="button" data-goto="integrate">Use it</button><button type="button" data-goto="arena">Arena</button><a href="https://github.com/Victork19/vesper" target="_blank" rel="noopener">GitHub</a></span>
+    <span>Simulated money in every demo. Built by Victor Uko.</span>
+  </footer>
 </div>
 
+<script src="background.js"></script>
 <script src="arena-core.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="arena-motion.js"></script>
