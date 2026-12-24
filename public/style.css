@@ -1060,3 +1060,177 @@ body::before{background:radial-gradient(118% 92% at 50% 40%,transparent 64%,rgba
   .bench{padding:28px 20px}
   .receipt-wrap::before{filter:blur(32px)}
 }
+
+/* ===== Dec 24 v5: app bar + shell coherence (Victor: mobile app bar,
+   entire web app still slop). Brief: deploy-pack/V5_SHELL_BRIEF.md.
+   One quiet app bar, plain labels, one accent. Lavender and info blue
+   killed: waiting is warm bone, links and actors are bone/muted.
+   No score chips in chrome, no icons in nav, no hatched bars, no
+   dotted stage, no heavy panel shadow. ===== */
+:root{
+  --warn:#d8d2c2;
+  --info:#c9cdd4;
+  --topbar-h:60px;
+  --bottomnav-h:calc(62px + env(safe-area-inset-bottom,0px));
+}
+a{color:var(--text);text-decoration-color:rgba(74,169,138,.55);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+
+/* --- Top bar: brand, plain tabs in a pill track, one action --- */
+.topbar{
+  gap:var(--sp-5);padding:0 var(--sp-5);
+  background:rgba(18,22,29,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(237,233,223,.08);
+}
+.brand{text-decoration:none;color:var(--text);flex:none}
+.brand-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--surface-2);color:#ede9df;
+  box-shadow:inset 0 1px 0 rgba(237,233,223,.08);
+}
+.brand-mark .logo-mark{width:24px;height:24px}
+.brand-name{font-size:1.02rem;letter-spacing:.09em}
+.brand-sub{font-size:.78rem;color:var(--muted)}
+.tabs{
+  margin:0 auto;padding:4px;gap:2px;overflow:visible;
+  background:var(--surface);border:1px solid rgba(237,233,223,.06);
+  border-radius:999px;
+}
+.tabs [role="tab"]{
+  min-height:40px;padding:0 18px;border-radius:999px;
+  font-size:.94rem;font-weight:600;color:var(--muted);
+}
+.tabs [role="tab"]:hover{color:var(--text);background:transparent}
+.tabs [role="tab"][aria-selected="true"]{
+  color:#ede9df;background:var(--surface-3);box-shadow:none;
+}
+.topbar-cta{
+  flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;
+  background:var(--accent);color:var(--accent-ink);
+  font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;
+  transition:filter var(--dur-fast) var(--ease-out),transform var(--dur-instant) var(--ease-out);
+}
+.topbar-cta:hover{filter:brightness(1.08)}
+.topbar-cta:active{transform:scale(.97)}
+.cta-short{display:none}
+.score-chips,.sim-tag{display:none}
+
+/* --- Shell: hairlines, flat bars, no stage dots, quiet panels --- */
+.panel{box-shadow:none;border:1px solid rgba(237,233,223,.07)}
+.stage{box-shadow:none}
+.stage::before{display:none}
+.lane{box-shadow:none;border:1px solid rgba(237,233,223,.05)}
+.bar-track{background:var(--bg)}
+.bar-fill.bad{background:var(--danger)}
+.bar-fill.mid{background:#646c76}
+.bar-fill.good{background:var(--accent)}
+.gate.stepup-flash{background:var(--warn);color:#171512}
+.money-token{background:var(--warn);color:#171512}
+.approver-card{box-shadow:inset 0 0 0 1px rgba(216,210,194,.5)}
+.node.human{border-color:rgba(216,210,194,.45)}
+.badge.require_approval,.badge.approved{color:var(--warn)}
+.attack-tactic,.pattern-how{color:var(--muted)}
+.loot-num{color:#ede9df}
+.lane-guarded .account-lost strong{color:var(--muted)}
+.stamp.letthrough{color:var(--warn)}
+.entry .agent,.trace-actor,.node .role{color:var(--muted)}
+
+/* Arena head after de-duplication */
+.arena-head{align-items:center}
+.arena-ctas{margin-top:var(--sp-3)}
+
+/* --- Mobile: app bar is brand + one action. Bottom nav plain words. --- */
+@media (max-width:860px){
+  .topbar{padding:0 16px;gap:12px}
+  .brand-sub{display:none}
+  .brand-mark{width:36px;height:36px;border-radius:9px}
+  .brand-name{font-size:1rem}
+  .tabs{display:none}
+  .topbar-cta{margin-left:auto;min-height:42px;padding:0 18px}
+  .cta-long{display:none}
+  .cta-short{display:inline}
+  .view{padding:20px 16px 28px}
+  .landing{padding:8px 0 36px}
+  .landing h1{font-size:2.35rem;line-height:1.02}
+  .landing-lede{font-size:1.06rem;line-height:1.6;margin-top:16px}
+  .landing-ctas{margin-top:22px}
+  .bottom-nav{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));
+    background:rgba(18,22,29,.96);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid rgba(237,233,223,.09);
+  }
+  .bottom-nav button{
+    position:relative;min-height:46px;border-radius:999px;
+    font-size:.82rem;font-weight:600;letter-spacing:.01em;color:var(--muted);
+    transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);
+  }
+  .bottom-nav button:active{transform:scale(.97)}
+  .bottom-nav button.active{
+    color:#ede9df;background:var(--surface-3);box-shadow:none;
+  }
+  .bottom-nav button.active::before{
+    content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);
+    width:16px;height:3px;border-radius:2px;background:var(--accent);
+  }
+  .bottom-nav button span{margin-top:6px}
+  .arena-head{flex-direction:row;align-items:flex-start;justify-content:space-between}
+  .mode-toggle{flex:none}
+  .panel{padding:20px}
+}
+@media (max-width:380px){
+  .bottom-nav button{font-size:.76rem}
+  .landing h1{font-size:2.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .bottom-nav button,.topbar-cta{transition:none}
+}
+@media (max-width:860px){
+  .scenario-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .scenario-tabs::-webkit-scrollbar{display:none}
+  .scenario-tabs button{flex:none;min-height:42px;padding:0 14px;font-size:.85rem;white-space:nowrap}
+  .bottom-nav button span{margin-top:4px}
+}
+
+/* ===== V6 Framer polish: four advanced skills applied =====
+   Type: Satoshi text (distinctive, tall x-height) + Space Grotesk display
+   + JetBrains Mono receipts. Icons: custom gate family, 24 grid, stroke
+   1.75, round caps. Motion: choreographed entrance, stamp press, press
+   feedback, no fade soup. Shell: hairlines, selection, scrollbar, focus. */
+@font-face{font-family:"Satoshi";src:url("fonts/Satoshi-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("fonts/Satoshi-500.woff2") format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("fonts/Satoshi-700.woff2") format("woff2");font-weight:700 900;font-display:swap}
+:root{--font-text:"Satoshi","Space Grotesk",system-ui,sans-serif;--r-sm:8px;--r-md:12px;--r-lg:20px}
+body{font-size:1.0625rem;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:rgba(74,169,138,.32);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:#3a4656 transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#333f4f;border-radius:8px;border:3px solid var(--bg)}
+.ic{stroke-width:1.75}
+.btn{letter-spacing:-.01em;font-weight:700;transition:transform 120ms var(--ease-out),background 160ms var(--ease-out),border-color 160ms,color 160ms,box-shadow 200ms}
+.btn:hover{box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.btn:active{transform:scale(.97);box-shadow:none}
+a{transition:color 160ms var(--ease-out)}
+.panel{border:1px solid rgba(237,233,223,.07);border-radius:var(--r-lg);box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.topbar{border-bottom:1px solid rgba(237,233,223,.08)}
+/* Entrance choreography: receipt first, then headline, lede, actions, proof.
+   Transform/opacity only, total under 700ms, once. */
+@keyframes v6-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes v6-receipt{from{opacity:0;transform:translateY(22px) rotate(.4deg)}to{opacity:1;transform:rotate(-1.1deg)}}
+@keyframes v6-stamp{0%{opacity:0;transform:rotate(-2deg) scale(1.6)}60%{opacity:1;transform:rotate(-2deg) scale(.94)}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
+.landing h1{animation:v6-rise 480ms var(--ease-out) 80ms both}
+.landing-lede{animation:v6-rise 480ms var(--ease-out) 160ms both}
+.landing-ctas{animation:v6-rise 480ms var(--ease-out) 240ms both}
+.hero-proof{animation:v6-rise 480ms var(--ease-out) 320ms both}
+.receipt{animation:v6-receipt 560ms var(--ease-out) 40ms both}
+.stamp-verdict{animation:v6-stamp 340ms var(--ease-out) 520ms both}
+.scenario-tabs button{transition:background 160ms,color 160ms,transform 120ms}
+.scenario-tabs button:hover{transform:translateY(-1px)}
+.scenario-tabs button:active{transform:scale(.97)}
+.receipt-checks li{transition:opacity 200ms}
+.bfill{transition:width 800ms var(--ease-out)}
+.how-steps li,.pillar{transition:transform 240ms var(--ease-out)}
+@media(hover:hover){.how-steps li:hover{transform:translateY(-2px)}}
+@media(max-width:640px){body{font-size:1rem}.receipt{animation-name:v6-rise}.landing h1{letter-spacing:-.028em}}
+@media(prefers-reduced-motion:reduce){.landing h1,.landing-lede,.landing-ctas,.hero-proof,.receipt,.stamp-verdict{animation:none}.btn,.scenario-tabs button,.how-steps li{transition:none}}

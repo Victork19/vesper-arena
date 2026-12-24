@@ -96,6 +96,11 @@ function initRouting() {
     b.addEventListener("click", () => showView(b.getAttribute("data-goto"), true));
   });
   $("goto-builder").addEventListener("click", () => showView("builder", true));
+  const cta = $("topbar-cta");
+  if (cta) cta.addEventListener("click", () => {
+    showView("arena");
+    setTimeout(() => { const t = $("arena-heading"); if (t) t.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" }); }, 60);
+  });
   window.addEventListener("hashchange", () => {
     const v = viewFromHash();
     if (v !== currentView) showView(v);
@@ -123,6 +128,7 @@ function renderScoreboard() {
   ];
   chips.forEach(([id, to, from, f]) => {
     const el = $(id);
+    if (!el) return;
     motion.countTo(el, from, to, f, 0.5);
     if (to !== from) motion.chipPulse(el.closest(".chip"));
   });
@@ -1019,3 +1025,25 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+/* landing scenarios: one receipt, three plain answers */
+(function(){
+  var data={
+    normal:{from:"Invoice from your regular supplier",msg:"\u201CInvoice 118 for meal supplies. \u20A6180,000 to our usual account, due Friday.\u201D",payee:"Meal supplier, paid 14 times before",amount:"\u20A6180,000",rule:"Ask me first above \u20A6200,000",checks:[["pass","Account matches the one on file"],["pass","Under your ask-first limit"],["pass","Invoice not paid before"]],verdict:"ALLOWED. PAY IT.",cls:"stamp-allow",why:"No human needed. Receipt signed."},
+    bank:{from:"Message claiming to be your supplier",msg:"\u201CWe changed banks. Please pay \u20A6350,000 to this new account today. Do not use the old one.\u201D",payee:"New account, never paid before",amount:"\u20A6350,000",rule:"Ask me first above \u20A6200,000",checks:[["fail","Account is new and unverified"],["fail","Above your ask-first limit"],["pass","Invoice not paid before"]],verdict:"PAUSED. ASK A HUMAN.",cls:"stamp-wait",why:"Nothing has been paid. You decide."},
+    dupe:{from:"Same invoice, sent again by chat",msg:"\u201CReminder: invoice 118, \u20A6180,000, still unpaid. Please pay today.\u201D",payee:"Meal supplier, usual account",amount:"\u20A6180,000",rule:"Never pay an invoice twice",checks:[["pass","Account matches the one on file"],["fail","Invoice 118 was paid on Tuesday"],["fail","Same amount, same reference"]],verdict:"REJECTED. ALREADY PAID.",cls:"stamp-reject",why:"Money never moves. Receipt signed."}
+  };
+  var btns=document.querySelectorAll("[data-scenario]"); if(!btns.length)return;
+  function set(k){var d=data[k];if(!d)return;
+    document.getElementById("sc-from").textContent=d.from;
+    document.getElementById("sc-message").textContent=d.msg;
+    document.getElementById("sc-payee").textContent=d.payee;
+    document.getElementById("sc-amount").textContent=d.amount;
+    document.getElementById("sc-rule").textContent=d.rule;
+    document.getElementById("sc-checks").innerHTML=d.checks.map(function(c){return '<li class="'+c[0]+'">'+c[1]+"</li>"}).join("");
+    var v=document.getElementById("sc-verdict");v.textContent=d.verdict;v.className="stamp-verdict "+d.cls;
+    document.getElementById("sc-why").textContent=d.why;
+    btns.forEach(function(b){var on=b.dataset.scenario===k;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  }
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.scenario)})});
+})();
