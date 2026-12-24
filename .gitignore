@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+.wrangler/
+*.zip
+.env
+.env.*
+!.env.example
+*.mp4
+*.srt

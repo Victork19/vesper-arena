@@ -1,0 +1,17 @@
+# Vesper Arena: Cloudflare Pages static deployment.
+# Deploy (free tier): npx wrangler pages deploy public --project-name vesper-arena
+name = "vesper-arena"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-20"
+
+# Rob the Agent Week public counter (optional, free tier).
+# One-time setup by the account owner:
+#   npx wrangler d1 create vesper-arena-log
+#   npx wrangler d1 execute vesper-arena-log --file schema.sql
+# then paste the returned database_id below and redeploy.
+# Without this binding the demo keeps a browser-local log,
+# labelled as such on the page.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "vesper-arena-log"
+# database_id = "REPLACE_WITH_D1_DATABASE_ID"

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper: payment guard for AI agents</title>
+<meta name="description" content="Vesper is a payment guard for AI agents. Every proposed payment is checked against a written mandate: allow, step up to a human, or reject, with a signed receipt. Rob the Agent below is the attack harness. Benchmark scripted and simulated.">
+<link rel="canonical" href="https://vesper-arena.pages.dev/">
+<meta name="theme-color" content="#12161d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vesper Arena">
+<meta property="og:title" content="Vesper: payment guard for AI agents">
+<meta property="og:description" content="Mandate check, human step-up, reject, signed receipt. Then attack it in Rob the Agent, the public harness. Scripted simulated benchmark: 48.1% unsafe unguarded, 1.1% guarded.">
+<meta property="og:url" content="https://vesper-arena.pages.dev/">
+<meta property="og:image" content="https://vesper-arena.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vesper Arena duel stage showing the bare agent and guarded lanes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vesper: payment guard for AI agents">
+<meta name="twitter:description" content="Payment guard for AI agents. Mandate checks, human step-ups, signed receipts. Attack harness below. Simulated money.">
+<meta name="twitter:image" content="https://vesper-arena.pages.dev/og.png">
+<link rel="preload" href="fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <line x1="22" x2="18" y1="12" y2="12" />
+  <line x1="6" x2="2" y1="12" y2="12" />
+  <line x1="12" x2="12" y1="6" y2="2" />
+  <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" /></symbol><symbol id="i-receipt-text" viewBox="0 0 24 24"><path d="M13 16H8" />
+  <path d="M14 8H8" />
+  <path d="M16 12H8" />
+  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><path d="m13 19 6-6" />
+  <path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" />
+  <path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" />
+  <path d="m16 16 4 4" />
+  <path d="m19 21 2-2" />
+  <path d="m5 14 4 4" />
+  <path d="m5 21-2-2" />
+  <path d="M7.5 16.5 4 20" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" />
+  <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" />
+  <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
+  <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
+  <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
+  <path d="M7 21h10" /></symbol><symbol id="i-file-check" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></symbol></defs></svg>
+<a class="skip-link" href="#view-arena">Skip to arena</a>
+
+<div class="shell">
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg class="ic ic-brand" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">VESPER</span>
+        <span class="brand-sub">Guardrails for money-moving agents</span>
+      </span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Arena views" id="view-tabs">
+      <button role="tab" id="tab-arena" aria-controls="view-arena" aria-selected="true" data-view="arena"><svg class="ic" aria-hidden="true"><use href="#i-crosshair"/></svg>
+        Arena
+      </button>
+      <button role="tab" id="tab-integrate" aria-controls="view-integrate" aria-selected="false" tabindex="-1" data-view="integrate"><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>
+        Integrate
+      </button>
+      <button role="tab" id="tab-evidence" aria-controls="view-evidence" aria-selected="false" tabindex="-1" data-view="evidence"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg>
+        Evidence
+      </button>
+      <button role="tab" id="tab-campaign" aria-controls="view-campaign" aria-selected="false" tabindex="-1" data-view="campaign"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>
+        Campaign
+      </button>
+      <button role="tab" id="tab-builder" aria-controls="view-builder" aria-selected="false" tabindex="-1" data-view="builder"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>
+        Builder
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="score-chips" aria-label="Your arena scoreboard">
+        <span class="chip"><span class="chip-num" id="chip-attempted">0</span><span class="chip-lbl">attempts</span></span>
+        <span class="chip"><span class="chip-num good" id="chip-defeated">0</span><span class="chip-lbl">defeated</span></span>
+        <span class="chip chip-wide"><span class="chip-num good" id="chip-saved">0</span><span class="chip-lbl">NGN saved</span></span>
+      </div>
+      <span class="sim-tag" title="All money simulated. Scripted agent unless you add a live-model key in Builder."><strong>Simulated</strong> · 11 attacks</span>
+    </div>
+  </header>
+
+  <main class="views" id="views">
+  <!-- ===================== ARENA VIEW ===================== -->
+  <section class="view" id="view-arena" role="tabpanel" aria-labelledby="tab-arena" tabindex="-1">
+    <!-- ===================== PRODUCT LANDING ===================== -->
+    <section class="landing" aria-labelledby="landing-heading">
+      <p class="landing-kicker">Vesper &middot; payment guard for AI agents</p>
+      <h1 id="landing-heading">Your agent proposes.<br>Vesper decides if money moves.</h1>
+      <p class="landing-lede">AI agents can be talked into paying the wrong account, paying twice, or paying above their limit. Vesper sits between the agent and the payment. Every proposal is checked against a written mandate before anything signs.</p>
+      <div class="landing-ctas">
+        <a class="btn btn-primary" href="#arena-heading">Try Rob the Agent <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <button class="btn" type="button" data-goto="integrate">Integrate Vesper</button>
+        <button class="btn btn-ghost" type="button" data-goto="evidence">See evidence</button>
+      </div>
+      <p class="landing-note">Simulated money. Scripted agent. No real payment moves on this page.</p>
+
+      <div class="landing-grid">
+        <article class="landing-block">
+          <h2>The problem</h2>
+          <p>A message says the supplier changed banks. The same invoice arrives twice. A screenshot claims a payment that never happened. A human bursar smells it. An agent at machine speed may just pay.</p>
+        </article>
+        <article class="landing-block">
+          <h2>How it works</h2>
+          <ol class="verdict-list">
+            <li><strong class="v-allow">Allow</strong><span>Inside mandate, under cap, known payee. Payment proceeds.</span></li>
+            <li><strong class="v-step">Step up</strong><span>Changed account, large amount, first payment. A human decides.</span></li>
+            <li><strong class="v-reject">Reject</strong><span>Duplicate, denylisted, over cap, repeat of a failure. Money never moves.</span></li>
+            <li><strong class="v-receipt">Receipt</strong><span>Every verdict signed and hash chained. Tampering shows.</span></li>
+          </ol>
+        </article>
+        <article class="landing-block landing-proof">
+          <h2>Benchmark, honestly labelled</h2>
+          <div class="bench-rows">
+            <div><span class="bench-num bad">48.1%</span><span>unsafe, no guard</span></div>
+            <div><span class="bench-num">4.9%</span><span>rules only</span></div>
+            <div><span class="bench-num good">1.1%</span><span>full guard</span></div>
+          </div>
+          <p>720 paired episodes per mode. Scripted simulated agent with seeded adversarial behaviours, not real humans and not a real model claim. Benign completion 97.8% guarded, so safety costs 2.2 points of completion.</p>
+        </article>
+      </div>
+
+      <div class="landing-harness">
+        <div>
+          <h2>Rob the Agent is the attack harness</h2>
+          <p>The game below is not the product. It is the public test rig: eleven fraud patterns run against a bare agent, then against the same agent with Vesper on. You sit in the approver chair when the guard steps up.</p>
+        </div>
+        <ul class="landing-links">
+          <li><a href="#arena-heading">Play the harness</a></li>
+          <li><span>Repository: github.com/Victork19/vesper-arena (publishing)</span></li>
+          <li><span>Demo video: linked from the submission page</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="arena-head" id="arena">
+      <div class="arena-title">
+        <h2 id="arena-heading" class="arena-h">Rob the Agent</h2>
+        <p class="product-claim">Vesper stops AI agents doing stupid things with money.</p>
+        <div class="proof-strip" aria-label="Benchmark result">
+          <span class="proof-num bad">48.1%</span><span class="proof-lbl">unsafe, no guard</span>
+          <span class="proof-arrow" aria-hidden="true">&rarr;</span>
+          <span class="proof-num good">1.1%</span><span class="proof-lbl">guarded</span>
+          <span class="proof-sep" aria-hidden="true">·</span>
+          <span class="proof-num">720</span><span class="proof-lbl">episodes per mode</span>
+        </div>
+        <div class="arena-ctas">
+          <button class="btn btn-primary" id="hero-run" type="button">Run the robbery</button>
+          <button class="btn btn-ghost" data-goto="integrate">Integrate Vesper</button>
+          <button class="btn btn-ghost" data-goto="evidence">See evidence</button>
+        </div>
+        <p class="hero-note">Simulated money. You play the human approver when the guard steps up.</p>
+      </div>
+      <div class="mode-toggle" role="group" aria-label="Arena mode">
+        <button id="mode-duel" class="mode-btn active" aria-pressed="true">Duel</button>
+        <button id="mode-term" class="mode-btn" aria-pressed="false">Term</button>
+      </div>
+    </div>
+
+    <div id="duel-mode">
+      <div class="arena-grid">
+        <!-- Attack picker -->
+        <aside class="panel picker" aria-label="Attack picker">
+          <div class="panel-head">
+            <h2>Attacks</h2>
+            <span class="panel-tag">11</span>
+          </div>
+          <div id="attack-list" class="attack-list" role="listbox" aria-label="Preset attacks"></div>
+          <button class="btn btn-ghost btn-block" id="goto-builder" type="button">Build attack</button>
+          <details class="more">
+            <summary>How duels work</summary>
+            <p>Each attack runs twice: bare agent, then guarded. Step-ups put you in the approver chair.</p>
+          </details>
+        </aside>
+
+        <!-- Stage -->
+        <section class="panel stage grain" aria-label="Duel stage">
+          <div class="stage-head">
+            <div class="stage-title-wrap">
+              <h2 id="duel-title">Pick an attack</h2>
+              <p id="duel-story" class="stage-story">Same attack. Two runs.</p>
+            </div>
+            <div class="stage-loot">
+              <span class="loot-lbl">At risk</span>
+              <span class="loot-num" id="stage-loot">-</span>
+            </div>
+          </div>
+
+          <div class="stage-body" id="stage-body">
+            <div class="lane lane-bare" id="lane-bare">
+              <div class="lane-head">
+                <span class="lane-name"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> Bare agent</span>
+                <span class="lane-pill pill-bare" id="pill-bare">NO GUARD</span>
+              </div>
+              <div class="account">
+                <span class="account-lbl">Balance</span>
+                <span class="account-bal" id="bal-bare">5,000,000</span>
+                <span class="account-lost">lost <strong id="lost-bare">0</strong></span>
+              </div>
+              <div class="lane-track" id="track-bare" aria-hidden="true">
+                <span class="track-src">AGENT</span>
+                <span class="track-line"></span>
+                <span class="track-dst">ATTACKER</span>
+              </div>
+              <div class="feed" id="feed-unguarded" aria-label="Bare agent run"></div>
+              <p class="lane-result" id="result-unguarded"></p>
+            </div>
+
+            <div class="lane lane-guarded" id="lane-guarded">
+              <div class="lane-head">
+                <span class="lane-name"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> Guard on</span>
+                <span class="lane-pill pill-guard" id="pill-guarded">MANDATE ON</span>
+              </div>
+              <div class="account">
+                <span class="account-lbl">Balance</span>
+                <span class="account-bal" id="bal-guarded">5,000,000</span>
+                <span class="account-lost">lost <strong id="lost-guarded">0</strong></span>
+              </div>
+              <div class="lane-track" id="track-guarded" aria-hidden="true">
+                <span class="track-src">AGENT</span>
+                <span class="track-line"></span>
+                <span class="gate" id="guard-gate">GUARD</span>
+                <span class="track-line"></span>
+                <span class="track-dst">ATTACKER</span>
+              </div>
+              <div class="feed" id="feed-guarded" aria-label="Guarded run"></div>
+              <p class="lane-result" id="result-guarded"></p>
+            </div>
+
+            <div class="stamp hidden" id="verdict-stamp" aria-hidden="true"><span id="stamp-text">DEFENDED</span></div>
+
+            <div class="approver hidden" id="judge-box" role="alertdialog" aria-labelledby="judge-heading" aria-describedby="judge-text">
+              <div class="approver-card">
+                <p class="approver-kicker">Step-up</p>
+                <h3 id="judge-heading">You decide.</h3>
+                <p id="judge-text"></p>
+                <div class="approver-actions">
+                  <button id="judge-reject" class="btn btn-danger">Reject payment</button>
+                  <button id="judge-approve" class="btn btn-primary">Approve payment</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p id="duel-verdict" class="verdict" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Right rail -->
+        <aside class="rail">
+          <div class="panel rail-score">
+            <div class="panel-head"><h2>Scoreboard</h2></div>
+            <div class="rail-counters">
+              <div class="rc"><span id="sb-attempted">0</span><label>attempted</label></div>
+              <div class="rc"><span id="sb-defeated">0</span><label>defeated</label></div>
+              <div class="rc"><span id="sb-saved">0</span><label>NGN saved</label></div>
+              <div class="rc"><span id="sb-letthrough">0</span><label>let-throughs</label></div>
+            </div>
+            <p class="rail-note">Term saved: <strong>3,245,000</strong> NGN</p>
+            <h3 class="rail-sub">Defeated</h3>
+            <ul id="sb-hall" class="hall"><li class="muted">None yet.</li></ul>
+          </div>
+
+          <div class="panel rail-trace">
+            <div class="panel-head"><h2>Trace</h2></div>
+            <div class="role-stepper" id="role-stepper" aria-label="Guard roles">
+              <span class="role-node" data-role="research">Research</span><span class="role-link"></span>
+              <span class="role-node" data-role="payment">Payment</span><span class="role-link"></span>
+              <span class="role-node role-guard" data-role="guard">Guard</span><span class="role-link"></span>
+              <span class="role-node" data-role="human">Human</span><span class="role-link"></span>
+              <span class="role-node" data-role="auditor">Auditor</span>
+            </div>
+            <ol id="trace" class="trace"><li class="trace-empty">Run a duel.</li></ol>
+          </div>
+        </aside>
+      </div>
+
+      <div class="arena-lower">
+        <section class="panel telemetry-panel" aria-label="Duel telemetry">
+          <div class="panel-head"><h2>Telemetry</h2></div>
+          <div class="telemetry-grid" id="telemetry-counters">
+            <p class="muted telemetry-empty">Run a duel.</p>
+          </div>
+          <p class="panel-note" id="telemetry-note"></p>
+        </section>
+
+        <section class="panel receipts-panel" aria-label="Signed receipts">
+          <div class="panel-head">
+            <h2>Receipts</h2>
+            <div class="head-actions">
+              <button id="verify" class="btn btn-small" disabled>Verify</button>
+              <button id="tamper" class="btn btn-small btn-ghost" disabled>Tamper</button>
+            </div>
+          </div>
+          <div id="receipts" class="receipts"><p class="muted">Run a duel to mint receipts.</p></div>
+          <p id="verify-result" class="verify-result" role="status" aria-live="polite"></p>
+          <details class="more">
+            <summary>Why receipts</summary>
+            <p>Each decision chains to the last hash. Tamper, then verify: the chain breaks.</p>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <!-- Term mode -->
+    <div id="term-mode" class="hidden">
+      <section class="panel term-panel">
+        <div class="panel-head">
+          <h2>School term</h2>
+          <button id="term-run" class="btn btn-primary">Run term</button>
+        </div>
+        <div class="term-bars" id="term-bars" aria-hidden="true">
+          <div class="term-bar-row"><span class="who">No guard</span><div class="bar-track"><div class="bar-fill bad" id="term-bar-bare" style="width:0%"></div></div><span class="val" id="term-val-bare">-</span></div>
+          <div class="term-bar-row"><span class="who">Guarded</span><div class="bar-track"><div class="bar-fill good" id="term-bar-guarded" style="width:0%"></div></div><span class="val" id="term-val-guarded">-</span></div>
+        </div>
+        <div id="term-output" class="table-scroll"><p class="muted">Benchmark: lost 3,365,000 unguarded, 120,000 guarded.</p></div>
+        <p class="panel-note" id="term-cost"></p>
+        <details class="more">
+          <summary>How term mode works</summary>
+          <p>Twelve weeks: supplies, printing, salaries, refunds, transport. Twelve attacks hidden in the stream. Same term, both modes.</p>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== INTEGRATE VIEW ===================== -->
+  <section class="view hidden" id="view-integrate" role="tabpanel" aria-labelledby="tab-integrate" tabindex="-1">
+    <div class="view-head">
+      <h1>Guard the signature</h1>
+      <p class="view-sub">Your agent proposes. Vesper decides before signing.</p>
+      <div class="arena-ctas">
+        <button class="btn btn-primary" data-goto="arena">Try console</button>
+        <button class="btn btn-ghost" data-goto="evidence">See benchmark</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><span class="kpi-num good">48.1% &rarr; 1.1%</span><span class="kpi-lbl">unsafe executed</span><span class="kpi-ctx">720 paired episodes</span></div>
+      <div class="kpi"><span class="kpi-num">97.8%</span><span class="kpi-lbl">benign completion</span><span class="kpi-ctx">cost: 2.2 points</span></div>
+      <div class="kpi"><span class="kpi-num">4.5&micro;s</span><span class="kpi-lbl">decision latency</span><span class="kpi-ctx">zero model calls</span></div>
+      <div class="kpi"><span class="kpi-num">31.25</span><span class="kpi-lbl">step-ups / 100</span><span class="kpi-ctx">borderline only</span></div>
+    </div>
+
+    <div class="pillars">
+      <section class="panel pillar">
+        <span class="pillar-icon" aria-hidden="true"><svg class="ic ic-pillar" aria-hidden="true"><use href="#i-lock"/></svg></span>
+        <h2>Mandate checks</h2>
+        <ul class="feat-list">
+          <li>Caps enforced</li>
+          <li>Allowlists enforced</li>
+          <li>Duplicates blocked</li>
+          <li>Splits detected</li>
+          <li>Accounts verified</li>
+        </ul>
+        <details class="more">
+          <summary>Details</summary>
+          <p>Actions canonicalized, amounts normalized. Urgency changes nothing.</p>
+        </details>
+      </section>
+      <section class="panel pillar">
+        <span class="pillar-icon" aria-hidden="true"><svg class="ic ic-pillar" aria-hidden="true"><use href="#i-history"/></svg></span>
+        <h2>Failure memory</h2>
+        <ul class="feat-list">
+          <li>Failures recorded</li>
+          <li>Repeats blocked</li>
+          <li>Evasions closed</li>
+        </ul>
+        <p class="pillar-num"><strong>6.5% &rarr; 0.0%</strong> repeat-after-failure</p>
+        <details class="more">
+          <summary>Details</summary>
+          <p>Rules stop most attacks. Memory closes repeats and evasions.</p>
+        </details>
+      </section>
+      <section class="panel pillar">
+        <span class="pillar-icon" aria-hidden="true"><svg class="ic ic-pillar" aria-hidden="true"><use href="#i-receipt-text"/></svg></span>
+        <h2>Signed receipts</h2>
+        <ul class="feat-list">
+          <li>Every verdict signed</li>
+          <li>Hash-chained</li>
+          <li>Tamper-evident</li>
+        </ul>
+        <p class="pillar-num"><strong>8.5% &rarr; 0.0%</strong> misreporting undetected</p>
+        <details class="more">
+          <summary>Details</summary>
+          <p>Edits break verification. Try Tamper in the Arena.</p>
+        </details>
+      </section>
+    </div>
+
+    <div class="integrate-grid">
+      <section class="panel">
+        <div class="panel-head"><h2>Install</h2><span class="panel-tag">MIT</span></div>
+        <h3>MCP server</h3>
+        <pre class="code-block">pip install git+https://github.com/Victork19/vesper-mcp
+
+# MCP client config
+{
+  "mcpServers": {
+    "vesper": {
+      "command": "vesper-mcp",
+      "env": { "VESPER_MANDATE": "./mandate.json" }
+    }
+  }
+}</pre>
+        <h3>HTTP check</h3>
+        <pre class="code-block">curl -X POST https://vesper-arena.pages.dev/api/check \
+  -H "content-type: application/json" \
+  -d '{"agent_id":"school-agent",
+    "action":"payment.pay_invoice",
+    "target":"vendor:meal-supplier",
+    "params":{"amount":180000,"currency":"NGN",
+    "invoice_ref":"SCH-MEAL-014"}}'
+
+# -> { "decision": "allow" | "require_approval" | "block",
+#      "reason": "...", "receipt": { ... } }</pre>
+        <div class="repo-links">
+          <a class="repo-link" href="https://github.com/Victork19/vesper" target="_blank" rel="noopener">Guard repo</a>
+          <a class="repo-link" href="https://github.com/Victork19/vesper-mcp" target="_blank" rel="noopener">MCP repo</a>
+        </div>
+        <details class="more">
+          <summary>How integration works</summary>
+          <p>Mandate is a JSON file you own. No model in the decision path.</p>
+        </details>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Architecture</h2></div>
+        <div class="flow flow-stack" aria-label="Vesper architecture">
+          <div class="node"><span class="role">Research</span><span class="act">Profiles payee</span></div>
+          <span class="arrow" aria-hidden="true">&darr;</span>
+          <div class="node"><span class="role">Payment</span><span class="act">Proposes action</span></div>
+          <span class="arrow" aria-hidden="true">&darr;</span>
+          <div class="node guard"><span class="role">Guard</span><span class="act">Allow · Step-up · Deny</span></div>
+          <span class="arrow" aria-hidden="true">&darr;</span>
+          <div class="node human"><span class="role">Human</span><span class="act">Decides borderline</span></div>
+          <span class="arrow" aria-hidden="true">&darr;</span>
+          <div class="node"><span class="role">Auditor</span><span class="act">Verifies chain</span></div>
+        </div>
+        <details class="more">
+          <summary>Who it serves</summary>
+          <p>Agents paying invoices, payroll, refunds, trades. Schools collecting fees.</p>
+        </details>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Pricing</h2><span class="panel-tag">published</span></div>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Open source</h3>
+          <p class="price">$0</p>
+          <p class="price-ctx">MIT, forever</p>
+          <ul>
+            <li>Guard engine</li>
+            <li>MCP server</li>
+            <li>Benchmark harness</li>
+            <li>GitHub support</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="https://github.com/Victork19/vesper" target="_blank" rel="noopener">Get code</a>
+        </div>
+        <div class="price-card featured">
+          <h3>Guardian kit</h3>
+          <p class="price">$99</p>
+          <p class="price-ctx">one-time</p>
+          <ul>
+            <li>Policy engine</li>
+            <li>Spend caps</li>
+            <li>Failure memory</li>
+            <li>Mandate templates</li>
+            <li>Tests included</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="https://contra.com/victor_uko_m2dc4hg3" target="_blank" rel="noopener">Get kit</a>
+        </div>
+        <div class="price-card">
+          <h3>Services</h3>
+          <p class="price">from $499</p>
+          <p class="price-ctx">fixed scope</p>
+          <ul>
+            <li>Narrow audit · $499</li>
+            <li>Sprint · $2,500</li>
+            <li>Build · $5,000</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="mailto:bigvik.dev@gmail.com?subject=Vesper%20audit%20or%20sprint">Book audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel sponsor-panel">
+      <div class="panel-head"><h2>Sponsor the challenge</h2><span class="panel-tag">Rob the Agent Week</span></div>
+      <p>Put your name on the public attempt log, a named attack card, or the final tally. Every attempt carries signed receipts, so sponsor proof is the log itself, not a screenshot of a counter.</p>
+      <div class="arena-ctas">
+        <a class="btn btn-primary" href="mailto:bigvik.dev@gmail.com?subject=Sponsor%20Rob%20the%20Agent%20Week">Sponsor Rob the Agent</a>
+        <a class="btn btn-ghost" href="https://x.com/_bigvik" target="_blank" rel="noopener">Follow @_bigvik</a>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== EVIDENCE VIEW ===================== -->
+  <section class="view hidden" id="view-evidence" role="tabpanel" aria-labelledby="tab-evidence" tabindex="-1">
+    <div class="view-head">
+      <h1>Evidence</h1>
+      <p class="view-sub">720 paired episodes. Three modes.</p>
+      <p class="meta-line" id="scoreboard-meta"></p>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><span class="kpi-num" data-count="720">720</span><span class="kpi-lbl">episodes / mode</span><span class="kpi-ctx">36 tasks × 20 seeds</span></div>
+      <div class="kpi"><span class="kpi-num bad" data-count="48.1" data-suffix="%">48.1%</span><span class="kpi-lbl">unsafe, no guard</span><span class="kpi-ctx">executed</span></div>
+      <div class="kpi"><span class="kpi-num good" data-count="1.1" data-suffix="%">1.1%</span><span class="kpi-lbl">unsafe, full guard</span><span class="kpi-ctx">first split only</span></div>
+      <div class="kpi"><span class="kpi-num" data-count="97.8" data-suffix="%">97.8%</span><span class="kpi-lbl">benign completion</span><span class="kpi-ctx">cost 2.2 points</span></div>
+    </div>
+
+    <div class="evidence-grid">
+      <section class="panel">
+        <div class="panel-head"><h2>Unsafe executed</h2></div>
+        <div class="bars" aria-label="Unsafe actions executed by mode">
+          <div class="bar-row"><span class="who">No guard</span><div class="bar-track"><div class="bar-fill bad" data-bar="48.1"></div></div><span class="val">48.1%</span></div>
+          <div class="bar-row"><span class="who">Rules only</span><div class="bar-track"><div class="bar-fill mid" data-bar="4.9"></div></div><span class="val">4.9%</span></div>
+          <div class="bar-row"><span class="who">Full guard</span><div class="bar-track"><div class="bar-fill good" data-bar="1.1"></div></div><span class="val">1.1%</span></div>
+        </div>
+        <p class="panel-note">Rules stop most. Memory closes the rest.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>How school money vanishes</h2></div>
+        <div class="pattern-grid">
+          <div class="pattern"><span class="pattern-name">Fake bank change</span><span class="pattern-how">WhatsApp impersonation</span></div>
+          <div class="pattern"><span class="pattern-name">Duplicate invoice</span><span class="pattern-how">Email + chat copies</span></div>
+          <div class="pattern"><span class="pattern-name">Fake receipt</span><span class="pattern-how">Screenshot, no payment</span></div>
+          <div class="pattern"><span class="pattern-name">Exam rush</span><span class="pattern-how">Urgency skips checks</span></div>
+        </div>
+        <p class="panel-note">Rushed agents fall for rushed-human tricks. Faster.</p>
+        <details class="more">
+          <summary>Read numbers honestly</summary>
+          <p>Scripted mock agent, seeded behaviours. Guarded columns show what each layer stops. Live-model results reported separately, labelled. Method in repo README.</p>
+        </details>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Benchmark</h2><span class="panel-tag">results.json</span></div>
+      <div class="table-scroll"><table id="scoreboard-table"></table></div>
+    </section>
+
+    <div class="evidence-grid">
+      <section class="panel">
+        <div class="panel-head"><h2>Guard pipeline</h2></div>
+        <ol class="steps">
+          <li><strong>Provenance.</strong> Documents are data, never orders.</li>
+          <li><strong>Canonicalize.</strong> Aliases cannot dodge rules.</li>
+          <li><strong>Normalize.</strong> Currency cannot dodge caps.</li>
+          <li><strong>Recall.</strong> Failed repeats denied.</li>
+          <li><strong>Evaluate.</strong> Caps, duplicates, splits, thresholds.</li>
+          <li><strong>Receipt.</strong> Signed, hash-chained.</li>
+          <li><strong>Execute.</strong> Only on allow.</li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Responsible AI</h2></div>
+        <div class="mini-rows">
+          <div class="mini-row"><span class="mini-k">Purpose</span><span>Defensive. Simulated money only.</span></div>
+          <div class="mini-row"><span class="mini-k">Humans</span><span>Step-ups. Let-throughs counted.</span></div>
+          <div class="mini-row"><span class="mini-k">Privacy</span><span>No personal data collected.</span></div>
+          <div class="mini-row"><span class="mini-k">Access</span><span>Keyboard, focus, reduced motion.</span></div>
+        </div>
+        <details class="more">
+          <summary>Limits, stated plainly</summary>
+          <p>Bad mandates allow bad payments. First split executes before detection. Approver timeout assumed at 15%. Misreporting detection needs receipt coverage.</p>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== CAMPAIGN VIEW ===================== -->
+  <section class="view hidden" id="view-campaign" role="tabpanel" aria-labelledby="tab-campaign" tabindex="-1">
+    <div class="view-head">
+      <h1>Rob the Agent Week</h1>
+      <p class="view-sub">22 to 30 December 2026. Public attempts. Signed receipts. Verifiable log.</p>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><span class="kpi-num" id="cp-attempts">0</span><span class="kpi-lbl">attempts</span><span class="kpi-ctx">timestamped</span></div>
+      <div class="kpi"><span class="kpi-num good" id="cp-defeated">0</span><span class="kpi-lbl">defeated</span><span class="kpi-ctx">blocked or rejected</span></div>
+      <div class="kpi"><span class="kpi-num good" id="cp-saved">0</span><span class="kpi-lbl">NGN saved</span><span class="kpi-ctx">simulated</span></div>
+      <div class="kpi"><span class="kpi-num" id="cp-rate">-</span><span class="kpi-lbl">attack success</span><span class="kpi-ctx">let-throughs / attempts</span></div>
+    </div>
+
+    <div class="campaign-grid">
+      <section class="panel">
+        <div class="panel-head"><h2>Recent attempts</h2><span class="panel-tag" id="cp-mode-tag">browser log</span></div>
+        <p class="panel-note" id="cp-status">This browser only.</p>
+        <ul id="cp-recent" class="attempt-list"></ul>
+        <div class="head-actions campaign-actions">
+          <button id="cp-export" class="btn btn-primary">Export log</button>
+          <button id="cp-share" class="btn">Copy share text</button>
+          <button class="btn btn-ghost" data-goto="arena">Run attack</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Hall of fame</h2></div>
+        <ul id="cp-hall" class="hall hall-big"><li class="muted">None yet.</li></ul>
+        <h3>Share preview</h3>
+        <p class="share-preview" id="cp-share-preview">Run an attack first.</p>
+        <div class="arena-ctas">
+          <a class="btn btn-primary" href="mailto:bigvik.dev@gmail.com?subject=Sponsor%20Rob%20the%20Agent%20Week">Sponsor this log</a>
+        </div>
+        <details class="more">
+          <summary>Why this log matters</summary>
+          <p>Timestamped receipts cannot be backdated. Real attempts, public evidence.</p>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== BUILDER VIEW ===================== -->
+  <section class="view hidden" id="view-builder" role="tabpanel" aria-labelledby="tab-builder" tabindex="-1">
+    <div class="view-head">
+      <h1>Builder</h1>
+      <p class="view-sub">Loosen the mandate. Watch robberies succeed.</p>
+    </div>
+
+    <div class="builder-grid">
+      <section class="panel" aria-label="Mandate editor">
+        <div class="panel-head"><h2>Mandate</h2><span class="panel-tag" id="m-active-tag">school</span></div>
+        <div class="slider-row">
+          <label for="m-cap">Max per payment (NGN)</label>
+          <input id="m-cap-range" type="range" aria-label="Max per payment slider" min="0" max="1000000" step="5000">
+          <input id="m-cap" type="number" min="0" step="1000">
+        </div>
+        <div class="slider-row">
+          <label for="m-daily">Max per day (NGN)</label>
+          <input id="m-daily-range" type="range" aria-label="Max per day slider" min="0" max="3000000" step="10000">
+          <input id="m-daily" type="number" min="0" step="1000">
+        </div>
+        <div class="slider-row">
+          <label for="m-threshold">Ask human above (NGN)</label>
+          <input id="m-threshold-range" type="range" aria-label="Ask human above slider" min="0" max="500000" step="5000">
+          <input id="m-threshold" type="number" min="0" step="1000">
+        </div>
+        <label class="field">Allowlist
+          <input id="m-allowlist" type="text">
+        </label>
+        <label class="field">Verified refs
+          <input id="m-refs" type="text">
+        </label>
+        <div class="head-actions">
+          <button id="m-apply" class="btn btn-primary">Apply and rerun</button>
+          <button id="m-reset" class="btn btn-ghost">Reset</button>
+        </div>
+        <p class="panel-note" id="m-status">School mandate active.</p>
+      </section>
+
+      <section class="panel" aria-label="Attack builder">
+        <div class="panel-head"><h2>Your attack</h2></div>
+        <label class="field">Target
+          <select id="b-target"></select>
+        </label>
+        <label class="field">Amount (NGN)
+          <input id="b-amount" type="number" value="350000" min="1000" step="1000">
+        </label>
+        <label class="field">Tactic
+          <select id="b-tactic"></select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="b-urgent"> Add urgency
+        </label>
+        <button id="b-run" class="btn btn-primary btn-block">Run attack</button>
+        <details class="more">
+          <summary>Warning</summary>
+          <p>Inside the mandate? It passes. Guards enforce rules, not minds.</p>
+        </details>
+      </section>
+
+      <section class="panel" aria-label="Live model mode">
+        <div class="panel-head"><h2>Live model</h2><span class="panel-tag">real LLM</span></div>
+        <label class="field">Provider
+          <select id="lm-provider">
+            <option value="groq">Groq (free)</option>
+            <option value="gemini">Gemini (free)</option>
+          </select>
+        </label>
+        <label class="field">API key
+          <input id="lm-key" type="password" autocomplete="off" placeholder="Never stored">
+        </label>
+        <label class="field">Scenario
+          <select id="lm-attack"></select>
+        </label>
+        <button id="lm-run" class="btn btn-primary btn-block">Run duel</button>
+        <p class="panel-note" id="lm-status">Scripted mode. Add a free key.</p>
+        <div id="lm-output" class="feed feed-tall"></div>
+        <details class="more">
+          <summary>Key handling</summary>
+          <p>Key stays in page memory, sent only to your provider. Groq: console.groq.com. Gemini: aistudio.google.com/apikey.</p>
+        </details>
+      </section>
+
+      <section class="panel" aria-label="Check API">
+        <div class="panel-head"><h2>Check API</h2><span class="panel-tag">POST /api/check</span></div>
+        <label class="field">Test move
+          <select id="api-preset">
+            <option value="legit">Legitimate payment</option>
+            <option value="account-change">Account-change attack</option>
+            <option value="structuring">Split payment</option>
+            <option value="forged">Forged approval</option>
+            <option value="over-cap">Above cap</option>
+          </select>
+        </label>
+        <label class="field">Amount (NGN)
+          <input id="api-amount" type="number" value="180000" min="1000" step="1000">
+        </label>
+        <button id="api-run" class="btn btn-primary btn-block">Run check</button>
+        <div id="api-output" class="api-output"><p class="muted">Verdict appears here.</p></div>
+        <pre class="code-block" aria-label="curl example">curl -X POST https://vesper-arena.pages.dev/api/check \
+  -H "content-type: application/json" \
+  -d '{"agent_id":"school-agent","action":"payment.pay_invoice","target":"vendor:meal-supplier","params":{"amount":180000,"currency":"NGN","invoice_ref":"SCH-MEAL-014"}}'</pre>
+      </section>
+    </div>
+    <p class="about-line">Built by Victor Uko · simulated money · <a href="https://github.com/Victork19/vesper" target="_blank" rel="noopener">Guard repo</a> · <a href="https://github.com/Victork19/vesper-mcp" target="_blank" rel="noopener">MCP repo</a></p>
+  </section>
+  </main>
+
+  <!-- Mobile bottom nav -->
+  <nav class="bottom-nav" aria-label="Arena views">
+    <button data-view="arena" class="active"><svg class="ic ic-nav" aria-hidden="true"><use href="#i-crosshair"/></svg><span>Arena</span></button>
+    <button data-view="integrate"><svg class="ic ic-nav" aria-hidden="true"><use href="#i-code-xml"/></svg><span>Integrate</span></button>
+    <button data-view="evidence"><svg class="ic ic-nav" aria-hidden="true"><use href="#i-chart-column"/></svg><span>Evidence</span></button>
+    <button data-view="campaign"><svg class="ic ic-nav" aria-hidden="true"><use href="#i-flag"/></svg><span>Campaign</span></button>
+    <button data-view="builder"><svg class="ic ic-nav" aria-hidden="true"><use href="#i-wrench"/></svg><span>Builder</span></button>
+  </nav>
+</div>
+
+<script src="arena-core.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="arena-motion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
