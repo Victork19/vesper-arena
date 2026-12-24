@@ -252,10 +252,10 @@ body[data-mode="site"] .more{color:var(--ink-2)}
 .lane-result .bad{color:var(--ndanger)}.lane-result .good{color:var(--nacc)}
 .verdict{margin-top:28px;font-family:var(--display);font-size:clamp(19px,2.4vw,25px);font-weight:700;min-height:1.3em}
 .verdict:empty{margin-top:0;min-height:0}
-.stamp{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;pointer-events:none;z-index:5}
+.stamp{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;pointer-events:none;z-index:5;padding:0 12px}
 .stamp span{font-family:var(--display);font-weight:700;letter-spacing:.16em;font-size:clamp(30px,5vw,54px);
   color:var(--nacc);border:4px solid var(--nacc);border-radius:12px;padding:12px 30px;transform:rotate(-5deg);
-  background:rgba(17,21,27,.72);max-width:92%;text-align:center;white-space:nowrap}
+  background:rgba(17,21,27,.72);max-width:100%;text-align:center;white-space:nowrap}
 .approver{position:absolute;inset:0;z-index:6;display:grid;place-items:center;
   background:rgba(13,16,21,.78);backdrop-filter:blur(5px);border-radius:16px;padding:20px}
 .approver-card{background:#fdfbf5;color:var(--ink);border-radius:20px;padding:clamp(24px,3.4vw,38px);
@@ -458,7 +458,9 @@ input[type="range"]{accent-color:var(--nacc);width:100%}
   .receipt-rows dd{text-align:left}
   .site-nav .nav-enter{display:none}
   .scenario-tabs{gap:8px 20px}
-  .stamp span{font-size:26px;padding:9px 18px;border-width:3px}
+  /* stamp scales with the viewport so even ATTACK FAILED stays
+     inside the stage gutters at 320px, rotated box included */
+  .stamp span{font-size:min(26px,6vw);letter-spacing:.1em;padding:8px 14px;border-width:3px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -466,24 +468,35 @@ input[type="range"]{accent-color:var(--nacc);width:100%}
     transition-duration:.001s!important}
 }
 
-/* ---------- V12 background: The Ledger Gate ----------
-   Fixed WebGL ledger field behind everything. Shell floats above it.
-   Fallback is ruled paper, same world, no shader. */
+/* ---------- V13 background: Depth Field ----------
+   Gradient masses, fog and gate light in WebGL behind everything.
+   Fallback is layered CSS mesh gradient, same world, no shader. */
 #bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 .shell{position:relative;z-index:1}
 body.bg-fallback{background:
-  radial-gradient(60% 50% at 74% 42%,rgba(30,122,85,.20),transparent 70%),
-  repeating-linear-gradient(0deg,transparent 0 34px,rgba(24,27,23,.10) 34px 35px),
-  linear-gradient(180deg,#f6f1e4,#ece3cf)}
+  radial-gradient(72% 62% at 76% 40%,rgba(86,152,110,.62),transparent 72%),
+  radial-gradient(56% 52% at 88% 62%,rgba(46,92,68,.48),transparent 74%),
+  radial-gradient(64% 56% at 6% 104%,rgba(42,90,66,.50),transparent 76%),
+  radial-gradient(58% 48% at 8% -6%,rgba(234,211,159,.72),transparent 72%),
+  radial-gradient(46% 40% at 44% 112%,rgba(220,201,163,.55),transparent 74%),
+  linear-gradient(180deg,#f8f3e5 0%,#eee4cb 52%,#dbc9a3 100%)}
 body.bg-fallback[data-mode="app"]{background:
-  radial-gradient(60% 50% at 74% 42%,rgba(69,185,138,.22),transparent 70%),
-  repeating-linear-gradient(0deg,transparent 0 34px,rgba(237,234,222,.08) 34px 35px),
-  linear-gradient(180deg,#151b23,#0c1015)}
-/* receipt lifts off the moving ledger, contact shadow plus gate ambilight */
-.receipt{box-shadow:0 40px 80px -36px rgba(24,27,23,.45),0 0 90px -30px rgba(30,122,85,.45)}
-/* arena stage stays solid and calm while the night ledger moves around it */
-.stage{box-shadow:0 40px 90px -45px rgba(0,0,0,.8),0 0 100px -40px rgba(69,185,138,.35)}
-
-/* top bar lets the ledger field flow through, no hard slab edge */
-.topbar{background:color-mix(in srgb,var(--paper) 52%,transparent)}
-body[data-mode="app"] .topbar{background:color-mix(in srgb,var(--night) 52%,transparent)}
+  radial-gradient(72% 62% at 76% 40%,rgba(30,122,85,.58),transparent 72%),
+  radial-gradient(56% 52% at 88% 62%,rgba(15,61,42,.66),transparent 74%),
+  radial-gradient(64% 56% at 6% 104%,rgba(4,11,9,.82),transparent 76%),
+  radial-gradient(50% 42% at 44% -8%,rgba(69,185,138,.28),transparent 72%),
+  linear-gradient(180deg,#141e26 0%,#0e1a16 54%,#07120d 100%)}
+/* receipt lifts off the depth field, contact shadow plus gate ambilight */
+.receipt{box-shadow:0 48px 90px -38px rgba(24,27,23,.52),0 0 110px -28px rgba(30,122,85,.55)}
+/* arena stage stays solid and calm while the night depth moves around it */
+.stage{box-shadow:0 48px 100px -45px rgba(0,0,0,.85),0 0 120px -38px rgba(69,185,138,.42)}
+/* top bar lets the depth field flow through, no hard slab edge:
+   extra bottom padding gives the blur a fade-out zone, masked so
+   the band dissolves into the field instead of ending in a line */
+.topbar{background:color-mix(in srgb,var(--paper) 30%,transparent);
+  padding-bottom:34px;margin-bottom:-16px;
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);
+  mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);
+  pointer-events:none}
+.topbar>*{pointer-events:auto}
+body[data-mode="app"] .topbar{background:color-mix(in srgb,var(--night) 34%,transparent)}

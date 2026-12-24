@@ -111,14 +111,20 @@
     root.gsap.fromTo(el, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' });
   }
 
-  /* Verdict stamp slams in with a slight overshoot, then settles. */
+  /* Verdict stamp slams in with a slight overshoot, then settles.
+     Animate the stamp itself, never the overlay: the overlay is a
+     full-stage grid that centres the stamp, so transforming it
+     (the old xPercent/yPercent -50) dragged the stamp half a stage
+     to the left and clipped it at the edge, worst on mobile. */
   function stampIn(el) {
     if (!el) return;
     el.classList.remove('hidden');
-    if (!canAnimate()) return;
-    root.gsap.fromTo(el,
-      { scale: 2.1, opacity: 0, rotate: -16, xPercent: -50, yPercent: -50 },
-      { scale: 1, opacity: 1, rotate: -8, xPercent: -50, yPercent: -50, duration: 0.34, ease: 'power4.out' });
+    const stamp = el.querySelector('span') || el;
+    if (!canAnimate()) { setVisible(stamp); return; }
+    root.gsap.set(el, { clearProps: 'transform,opacity' });
+    root.gsap.fromTo(stamp,
+      { scale: 1.9, opacity: 0, rotate: -14 },
+      { scale: 1, opacity: 1, rotate: -5, duration: 0.34, ease: 'power4.out' });
   }
 
   function overlayIn(el) {
