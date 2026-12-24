@@ -26,6 +26,10 @@ function wait(ms) { return new Promise(r => setTimeout(r, reducedMotion ? 0 : ms
 
 /* ============ ROUTING ============ */
 const VIEWS = ["arena", "integrate", "evidence", "campaign", "builder"];
+/* V9 nav subtraction: three destinations. Attempts lives under Proof,
+   Build lives under Use it. Sub-views light their parent in nav. */
+const NAV_VIEWS = ["arena", "evidence", "integrate"];
+const NAV_PARENT = { campaign: "evidence", builder: "integrate" };
 let currentView = "arena";
 let evidenceAnimated = false;
 
@@ -48,14 +52,18 @@ function showView(name, focusView) {
 
 function applyView(name, focusView) {
   currentView = name;
+  const navName = NAV_PARENT[name] || name;
   VIEWS.forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== name);
+  });
+  NAV_VIEWS.forEach(v => {
     const tab = $("tab-" + v);
-    tab.setAttribute("aria-selected", v === name ? "true" : "false");
-    tab.tabIndex = v === name ? 0 : -1;
+    if (!tab) return;
+    tab.setAttribute("aria-selected", v === navName ? "true" : "false");
+    tab.tabIndex = v === navName ? 0 : -1;
   });
   document.querySelectorAll(".bottom-nav button[data-view]").forEach(b => {
-    const active = b.getAttribute("data-view") === name;
+    const active = b.getAttribute("data-view") === navName;
     b.classList.toggle("active", active);
     if (active) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
@@ -72,17 +80,18 @@ function applyView(name, focusView) {
 }
 
 function initRouting() {
-  VIEWS.forEach(v => {
-    $("tab-" + v).addEventListener("click", () => showView(v));
+  NAV_VIEWS.forEach(v => {
+    const tab = $("tab-" + v);
+    if (tab) tab.addEventListener("click", () => showView(v));
   });
   const tablist = $("view-tabs");
   tablist.addEventListener("keydown", e => {
-    const idx = VIEWS.indexOf(currentView);
+    const idx = NAV_VIEWS.indexOf(NAV_PARENT[currentView] || currentView);
     let next = null;
-    if (e.key === "ArrowRight") next = VIEWS[(idx + 1) % VIEWS.length];
-    else if (e.key === "ArrowLeft") next = VIEWS[(idx - 1 + VIEWS.length) % VIEWS.length];
-    else if (e.key === "Home") next = VIEWS[0];
-    else if (e.key === "End") next = VIEWS[VIEWS.length - 1];
+    if (e.key === "ArrowRight") next = NAV_VIEWS[(idx + 1) % NAV_VIEWS.length];
+    else if (e.key === "ArrowLeft") next = NAV_VIEWS[(idx - 1 + NAV_VIEWS.length) % NAV_VIEWS.length];
+    else if (e.key === "Home") next = NAV_VIEWS[0];
+    else if (e.key === "End") next = NAV_VIEWS[NAV_VIEWS.length - 1];
     if (next) {
       e.preventDefault();
       showView(next);

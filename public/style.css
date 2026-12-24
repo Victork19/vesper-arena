@@ -1234,3 +1234,205 @@ a{transition:color 160ms var(--ease-out)}
 @media(hover:hover){.how-steps li:hover{transform:translateY(-2px)}}
 @media(max-width:640px){body{font-size:1rem}.receipt{animation-name:v6-rise}.landing h1{letter-spacing:-.028em}}
 @media(prefers-reduced-motion:reduce){.landing h1,.landing-lede,.landing-ctas,.hero-proof,.receipt,.stamp-verdict{animation:none}.btn,.scenario-tabs button,.how-steps li{transition:none}}
+
+/* V7 pixel audit: professional from scratch layer. Editorial, precise, one artefact. */
+:root{--bg:#0e1218;--surface:#161c25;--surface-2:#1d2531;--text:#f2efe6;--muted:#a8b0ba;--accent:#3fae8c;--r-sm:4px;--r-md:8px;--r-lg:12px}
+body{background:radial-gradient(900px 520px at 78% 8%,rgba(63,174,140,.13),transparent 60%),radial-gradient(700px 500px at 8% 0%,rgba(242,239,230,.06),transparent 55%),var(--bg)}
+.topbar{background:rgba(14,18,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(242,239,230,.09);padding:0 32px}
+.brand-mark{width:36px;height:36px;border:1px solid rgba(242,239,230,.14);border-radius:8px;background:#171e28}
+.brand-name{letter-spacing:.14em;font-size:15px}.brand-sub{font-size:11px;letter-spacing:.02em}
+.tabs{background:rgba(242,239,230,.05);border:1px solid rgba(242,239,230,.08);border-radius:999px;padding:4px}
+.tabs [role="tab"]{min-height:36px;border-radius:999px;padding:0 16px;font-size:14px}
+.tabs [role="tab"][aria-selected="true"]{background:#f2efe6;color:#10151d;box-shadow:none}
+.topbar-cta{border-radius:999px!important;padding:0 20px!important;font-weight:700}
+.view{padding:56px 32px 96px}.view>*{max-width:1280px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(380px,.82fr);gap:72px;align-items:start}
+#landing-heading{font-size:clamp(56px,6.2vw,88px);line-height:.96;letter-spacing:-.045em;font-weight:700;max-width:9ch}
+.landing-lede{font-size:19px;line-height:1.65;color:#c3c9d1;max-width:52ch;margin-top:28px}
+.landing-ctas{display:flex;gap:12px;margin-top:36px;align-items:center}
+.btn{border-radius:8px;min-height:52px;padding:0 24px;font-size:16px}
+.btn-ink{background:var(--accent)!important;color:#04120c!important;border-color:transparent!important}
+.btn-paper{background:transparent!important;color:var(--text)!important;border:1px solid rgba(242,239,230,.22)!important}
+.hero-proof{margin-top:56px;border-top:1px solid rgba(242,239,230,.14);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.hero-proof p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
+.hero-proof strong{display:block;font-family:var(--font-display);font-size:44px;letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+.hero-proof .proof-fine{grid-column:1/-1;font-size:12px}
+.receipt-wrap{padding-top:8px}
+.scenario-tabs{display:flex;gap:8px;margin-bottom:16px}
+.scenario-tabs button{border-radius:999px;border:1px solid rgba(242,239,230,.18);background:transparent;color:var(--muted);padding:10px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .18s}
+.scenario-tabs button.active{background:#f2efe6;color:#10151d;border-color:#f2efe6}
+.receipt{background:#fffdf6;color:#171a1f;border-radius:6px;padding:36px 36px 28px;transform:rotate(.6deg);box-shadow:0 40px 90px rgba(0,0,0,.45),0 4px 18px rgba(0,0,0,.35);position:relative}
+.receipt:before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 28%);pointer-events:none}
+.receipt-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid #171a1f;padding-bottom:18px}
+.receipt-msg{background:#f3efe3;border-left:3px solid #171a1f;padding:18px 20px;margin:24px 0;border-radius:0 6px 6px 0}
+.receipt-rows div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px dashed rgba(23,26,31,.25)}
+.receipt-checks{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;font-size:15px}
+.stamp-verdict{display:inline-block;border:3px solid #171a1f;padding:10px 16px;font-family:var(--font-display);font-weight:700;letter-spacing:.06em;transform:rotate(-1.2deg);margin:8px 0 24px}
+.receipt-foot{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(23,26,31,.18);padding-top:16px;font-size:13px}
+.receipt-caption{color:var(--muted);font-size:13px;margin-top:18px;max-width:46ch}
+.how,.bench,.harness-cta{margin-top:120px}
+.panel{border:1px solid rgba(242,239,230,.09);border-radius:12px}
+.bottom-nav{background:rgba(14,18,24,.94);backdrop-filter:blur(16px);border-top:1px solid rgba(242,239,230,.1)}
+@media(max-width:820px){.topbar{padding:0 16px}.view{padding:36px 20px 110px}.hero-grid{grid-template-columns:1fr;gap:44px}#landing-heading{font-size:52px}.landing-lede{font-size:17px}.landing-ctas{flex-direction:column;align-items:stretch}.landing-ctas .btn{width:100%}.hero-proof{margin-top:40px}.scenario-tabs{overflow-x:auto;padding-bottom:4px}.scenario-tabs button{flex:none}.receipt{padding:26px 22px;transform:rotate(.4deg)}.how,.bench,.harness-cta{margin-top:72px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero-grid>*{min-width:0}.landing-lede{overflow-wrap:break-word}
+@media(max-width:820px){.view{padding-left:20px;padding-right:20px}.hero-copy,.receipt-wrap{width:100%;max-width:100%}.landing-ctas .btn{box-sizing:border-box}}
+
+/* ===== V8 Steve Jobs simplicity (steve_jobs_product_simplicity) =====
+   Victor: intuitive, understand what is happening, Apple whitespace,
+   less UI, easy. Subtraction: topbar CTA deleted (one primary action),
+   logo descriptor deleted, secondary button demoted to quiet link,
+   proof demoted to one quiet line, receipt caption deleted, pill nav
+   track deleted, scenario pills become quiet words on the artefact,
+   bottom nav pill deleted. Whitespace budgeted first. Receipt subject. */
+body{background:radial-gradient(760px 460px at 80% 4%,rgba(63,174,140,.09),transparent 62%),var(--bg)}
+.views{background:none}
+.topbar{background:rgba(14,18,24,.82);border-bottom:1px solid rgba(242,239,230,.06);padding:0 clamp(20px,4vw,48px)}
+.brand-mark{border:0;background:transparent;width:32px;height:32px}
+.brand-name{font-size:15px;letter-spacing:.16em}
+.tabs{background:none;border:0;padding:0;gap:8px;margin:0 0 0 auto}
+.tabs [role="tab"]{background:none;border-radius:0;padding:0 10px;min-height:44px;font-size:14px;font-weight:500;color:var(--muted)}
+.tabs [role="tab"]:hover{color:var(--text)}
+.tabs [role="tab"][aria-selected="true"]{background:none;color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.view{padding:clamp(56px,9vh,104px) clamp(20px,5vw,64px) 120px}
+.view>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.landing{padding:0}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(360px,.78fr);gap:clamp(56px,7vw,104px);align-items:center}
+#landing-heading{font-size:clamp(52px,5.6vw,80px);line-height:1.0;letter-spacing:-.04em;max-width:10ch}
+.landing-lede{font-size:20px;line-height:1.55;color:#c9cfd7;max-width:38ch;margin-top:32px}
+.landing-ctas{margin-top:44px;gap:28px;align-items:center}
+.btn{border-radius:999px;min-height:54px;padding:0 30px;font-size:16px}
+.btn-ink{box-shadow:none}
+.quiet-link{color:var(--text);font-weight:600;font-size:16px;text-decoration:none;padding:14px 4px}
+.quiet-link span{color:var(--accent);font-weight:700}
+.quiet-link:hover{text-decoration:underline;text-underline-offset:4px}
+.hero-proof{display:block;margin-top:64px;border-top:0;padding-top:0;font-size:14px;color:var(--muted);line-height:1.6;max-width:44ch}
+.hero-proof strong{display:inline;font-family:inherit;font-size:14px;letter-spacing:0;margin:0}
+.hero-proof .proof-fine{font-size:13px;color:#7d8794}
+.receipt-wrap{padding-top:0}
+.scenario-tabs{gap:4px;margin-bottom:20px;justify-content:flex-start}
+.scenario-tabs button{border:0;border-radius:0;background:none;padding:12px 10px;min-height:44px;font-size:14px;font-weight:500;color:var(--muted)}
+.scenario-tabs button:hover{color:var(--text);transform:none}
+.scenario-tabs button.active{background:none;color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.receipt{transform:rotate(.5deg);padding:40px 40px 30px}
+.how,.bench,.harness-cta{margin-top:clamp(96px,14vh,160px)}
+.how{border-top:0;padding-top:0}
+.bench{background:none;border:0;border-radius:0;padding:0}
+.harness-cta{background:none;border:0;box-shadow:none;padding:0}
+.bottom-nav button{border-radius:0}
+.bottom-nav button.active{background:none;color:var(--text);font-weight:700}
+@media(max-width:820px){
+  .view{padding:44px 22px 110px}
+  .hero-grid{grid-template-columns:1fr;gap:52px}
+  #landing-heading{font-size:48px}
+  .landing-lede{font-size:18px;margin-top:24px}
+  .landing-ctas{flex-direction:row;align-items:center;gap:22px;margin-top:36px}
+  .landing-ctas .btn{width:auto}
+  .hero-proof{margin-top:44px}
+  .receipt{padding:28px 24px}
+  .scenario-tabs{overflow-x:auto}
+}
+@media(max-width:820px){
+  .view{padding-top:36px}
+  .hero-grid{gap:0}
+  #landing-heading{font-size:46px}
+  .landing-lede{margin-top:22px}
+  .landing-ctas{margin-top:34px}
+  .receipt-wrap{margin-top:48px}
+  .hero-proof{margin-top:36px}
+}
+
+/* ===== V9 fix the weakest (Victor: if you know the weakest, fix it) =====
+   Weakest v8: nav five words, game shell busy, ground quiet.
+   Nav: three destinations Play / Proof / Use it. Attempts under Proof,
+   Build under Use it, quiet links, parent lights in nav.
+   Game: subtraction. Panels become space and hairlines, stage is the
+   one artefact, picker is a list, mode is quiet words.
+   Ground: authored ledger desk. Ruled lines, lamp pool, receipt
+   ambilight, grain, vignette. Subject material, not decoration. */
+body{
+  background:
+    radial-gradient(1100px 620px at 82% 2%, rgba(63,174,140,.12), transparent 62%),
+    radial-gradient(820px 520px at 6% -4%, rgba(242,239,230,.07), transparent 58%),
+    radial-gradient(140% 110% at 50% 42%, transparent 58%, rgba(0,0,0,.42) 100%),
+    linear-gradient(180deg,#10151d 0%,#0d1117 46%,#0b0f14 100%);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(to bottom, transparent 0 35px, rgba(242,239,230,.028) 35px 36px);
+  -webkit-mask-image:linear-gradient(to bottom, black 0%, transparent 72%);
+  mask-image:linear-gradient(to bottom, black 0%, transparent 72%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+.shell{position:relative;z-index:1}
+.receipt-wrap{position:relative}
+.receipt-wrap::before{
+  content:"";position:absolute;inset:8% -12% -6% -12%;pointer-events:none;
+  background:radial-gradient(52% 52% at 50% 46%, rgba(63,174,140,.20), transparent 70%);
+  filter:blur(28px);
+}
+.receipt{position:relative;z-index:1}
+.scenario-tabs{position:relative;z-index:1}
+
+/* Nav: three words, room to breathe */
+.tabs{gap:30px}
+.tabs [role="tab"]{font-size:15px;padding:0 2px;letter-spacing:.01em}
+.sub-link{background:none;border:0;font:inherit;cursor:pointer;padding:12px 2px;margin-top:10px}
+@media(max-width:860px){
+  .bottom-nav{grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
+  .bottom-nav button{font-size:15px;font-weight:500;color:var(--muted);position:relative}
+  .bottom-nav button.active{color:var(--text);font-weight:700;box-shadow:none}
+}
+
+/* Game shell subtraction: space and hairlines, stage is the artefact */
+.arena-head{margin-top:clamp(72px,12vh,128px);align-items:end;margin-bottom:36px}
+.arena-h{font-size:clamp(40px,4.6vw,60px);letter-spacing:-.035em;line-height:1}
+.arena-head .product-claim{font-size:18px;color:#c9cfd7;font-weight:500;max-width:46ch}
+.hero-note{font-size:13px;color:#7d8794;font-weight:500}
+.mode-toggle{background:none;border:0;padding:0;gap:22px}
+.mode-btn{background:none;border:0;border-radius:0;padding:12px 2px;min-height:44px;font-size:15px;font-weight:500;color:var(--muted)}
+.mode-btn:hover{color:var(--text)}
+.mode-btn.active{background:none;color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.arena-grid{gap:36px}
+.arena-lower{gap:36px;margin-top:72px}
+.panel{background:transparent;border:0;border-top:1px solid rgba(242,239,230,.12);border-radius:0;box-shadow:none;padding:28px 0 0}
+.panel-head{border-bottom:0;padding-bottom:0;margin-bottom:20px}
+.panel-head h2{font-size:17px;letter-spacing:-.01em}
+.panel-tag{color:#7d8794;font-size:12px}
+.stage{background:rgba(22,28,37,.72);border:1px solid rgba(242,239,230,.10);border-radius:16px;padding:0;box-shadow:0 32px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(242,239,230,.07)}
+.stage::before{display:none}
+.lane{background:rgba(11,15,20,.66);border:1px solid rgba(242,239,230,.06);border-radius:12px;box-shadow:none}
+.attack-list{gap:0}
+.attack-card{background:transparent;border:0;border-bottom:1px solid rgba(242,239,230,.08);border-radius:0;padding:16px 4px;transform:none}
+.attack-card:hover{background:rgba(242,239,230,.03)}
+.attack-card.selected{background:transparent;border-bottom-color:rgba(63,174,140,.55);transform:none}
+.attack-card.selected .attack-name{color:var(--text)}
+.attack-tactic{color:#7d8794}
+.picker .btn-block{margin-top:20px}
+.rail{gap:48px}
+.rc{border-top:0;padding-top:0}
+.tcell{border-top:0;padding-top:0}
+.receipt-card{border:0;border-top:1px solid rgba(242,239,230,.12);border-radius:0;padding:20px 0 0}
+.kpi{border-top:1px solid rgba(242,239,230,.12)}
+.price-card{background:transparent;border-top:1px solid rgba(242,239,230,.14);border-radius:0;padding:28px 0 0}
+.price-card.featured{border:0;border-top:2px solid var(--accent)}
+.node{border:0;border-top:1px solid rgba(242,239,230,.12);border-radius:0;padding:16px 0}
+.node.guard{border-top:2px solid var(--accent)}
+.node.human{border-top-color:rgba(242,239,230,.3)}
+.attempt-list li{background:transparent;border-bottom:1px solid rgba(242,239,230,.08);border-radius:0;padding:14px 2px}
+.share-preview{background:transparent;border-top:1px solid rgba(242,239,230,.12);border-radius:0;padding:18px 0 0}
+@media(max-width:860px){
+  .arena-head{margin-top:72px;align-items:start}
+  .arena-grid{gap:28px}
+  .panel{padding-top:24px}
+  .stage{border-radius:14px}
+  .attack-list{flex-direction:column;overflow:visible}
+  .attack-card{min-width:0}
+}
+/* V9 pixel fixes from screenshot audit */
+.lane-pill{display:none}
+.lane-name{white-space:nowrap}
+.harness-cta{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
